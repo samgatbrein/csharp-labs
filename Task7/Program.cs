@@ -45,6 +45,56 @@ class Program
 
         Console.WriteLine();
         PrintTable(trains);
+
+        SortByNomer(trains);
+
+        Console.WriteLine();
+        Console.WriteLine("Поезд нөмірі бойынша сұрыпталған кесте:");
+        PrintTable(trains);
+
+        SearchByNomer(trains);
+    }
+
+    static void SearchByNomer(TRAIN[] trains)
+    {
+        int searchNomer;
+        Console.Write("Іздейтін поезд нөмірі: ");
+        while (!int.TryParse(Console.ReadLine(), out searchNomer))
+        {
+            Console.Write("Сан енгізіңіз: ");
+        }
+
+        bool found = false;
+        for (int i = 0; i < trains.Length; i++)
+        {
+            if (trains[i].Nomer == searchNomer)
+            {
+                Console.WriteLine("{0,-20} {1,-12} {2,-10}",
+                    trains[i].Punkt, trains[i].Nomer, trains[i].Time);
+                found = true;
+            }
+        }
+
+        if (!found)
+        {
+            Console.WriteLine("табылмады");
+        }
+    }
+
+    static void SortByNomer(TRAIN[] trains)
+    {
+        for (int i = 0; i < trains.Length - 1; i++)
+        {
+            for (int j = 0; j < trains.Length - 1 - i; j++)
+            {
+                if (trains[j].Nomer > trains[j + 1].Nomer)
+                {
+                    TRAIN temp = trains[j];
+                    trains[j] = trains[j + 1];
+                    trains[j + 1] = temp;
+                }
+            }
+        }
     }
 
     static void PrintTable(TRAIN[] trains)
