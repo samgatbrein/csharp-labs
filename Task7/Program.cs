@@ -45,6 +45,28 @@ class Program
 
         Console.WriteLine();
         PrintTable(trains);
+
+        SortByNomer(trains);
+
+        Console.WriteLine();
+        Console.WriteLine("Поезд нөмірі бойынша сұрыпталған кесте:");
+        PrintTable(trains);
+    }
+
+    static void SortByNomer(TRAIN[] trains)
+    {
+        for (int i = 0; i < trains.Length - 1; i++)
+        {
+            for (int j = 0; j < trains.Length - 1 - i; j++)
+            {
+                if (trains[j].Nomer > trains[j + 1].Nomer)
+                {
+                    TRAIN temp = trains[j];
+                    trains[j] = trains[j + 1];
+                    trains[j + 1] = temp;
+                }
+            }
+        }
     }
 
     static void PrintTable(TRAIN[] trains)
